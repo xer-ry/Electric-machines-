@@ -1,0 +1,151 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\usepackage{babel}
+\babelprovide[main,import]{russian}
+\usepackage{amsmath,tikz}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Способы индуцирования ЭДС},pdflang={ru}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\raggedright
+\newcommand{\vecsym}[1]{\boldsymbol{#1}}
+\newcommand{\dif}{\mathrm{d}}
+\tikzset{line/.style={line width=.75pt},flow/.style={line,->,>=stealth}}
+\newcommand{\diagramcaption}[2]{%
+  \par\smallskip{\small\textbf{Рис. #1.} #2\footnotemark\par}%
+}
+\newenvironment{illustratedcase}
+  {\par\smallskip\noindent\begin{minipage}[c]{.61\linewidth}\raggedright}
+  {\end{minipage}\par}
+\newcommand{\casediagram}{\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\centering}
+\tikzset{pole/.style={line,minimum width=1.05cm,minimum height=.40cm,inner sep=0pt},
+         side/.style={line,circle,fill=white,minimum size=3.5pt,inner sep=0pt}}
+\begin{document}
+{\LARGE\bfseries § 3. Способы индуцирования ЭДС\par}
+\vspace{2pt}
+ЭДС возникает при изменении потокосцепления \(\psi\) обмотки:
+\(e=-\dif\psi/\dif t\), где \(t\) — время. Потокосцепление меняется
+при относительном движении поля и обмотки или при изменении самого поля
+во времени. Возможны оба эффекта одновременно.
+
+\medskip{\large\bfseries 1. ЭДС вращения\par}
+В простейшей модели плоской рамки в однородном поле
+\(\Phi = BS\cos\theta\), где \(B\) — магнитная индукция, \(S\) — площадь
+рамки, \(\theta\) — угол между полем и нормалью к рамке. Даже при постоянных
+\(B\) и \(S\) поток меняется, если поле поворачивается относительно рамки.
+В лекции рассмотрены три случая.
+
+\begin{illustratedcase}
+\textbf{а) Поле неподвижно, рамка вращается.}
+В машине постоянного тока рамка изображает виток обмотки якоря. Его
+стороны пересекают линии поля, а направление ЭДС определяют правилом
+правой руки. В двухполюсной модели после поворота на пол-оборота стороны
+витка меняются местами относительно полюсов, и ЭДС меняет знак.
+\casediagram
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[pole,draw] at (0,1.05) {$N$};
+  \node[pole,draw] at (0,-1.05) {$S$};
+  \draw[flow] (0,.79) -- (0,-.76);
+  \node[left] at (0,.56) {$\vecsym B$};
+  \draw[line,dashed] (-.50,-.45) -- (.50,.45);
+  \node[side,draw] at (-.50,-.45) {};
+  \node[side,draw] at (.50,.45) {};
+  \draw[flow] (1.10,-.44) arc[start angle=-35,end angle=43,radius=.76];
+  \node[right] at (1.27,0) {$\omega_{\text{р}}$};
+\end{tikzpicture}
+\diagramcaption{1}{Вращение рамки между неподвижными полюсами.}
+\end{illustratedcase}
+\footnotetext{\(N\) и \(S\) — северный и южный полюсы, \(\vecsym B\) — магнитная
+индукция, кружки — сечения двух активных сторон рамки, штриховая линия —
+её положение в сечении, \(\omega_{\text{р}}\) — угловая скорость рамки.}
+
+\begin{illustratedcase}
+\textbf{б) Рамка неподвижна, поле вращается.}
+В синхронном генераторе поле ротора наводит ЭДС в неподвижной обмотке
+статора. При применении правила правой руки можно мысленно остановить
+поле и считать рамку вращающейся в противоположную сторону.
+\casediagram
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[line] (-.38,-.53) rectangle (.38,.53);
+  \node at (0,.30) {\small \(N\)};
+  \node at (0,-.30) {\small \(S\)};
+  \draw[flow] (-.34,.53) .. controls (-.94,.37) and (-.94,-.37) .. (-.34,-.53);
+  \draw[flow] (.34,.53) .. controls (.94,.37) and (.94,-.37) .. (.34,-.53);
+  \node[left] at (-.77,0) {$\vecsym B$};
+  \node[side,draw] at (-.70,-.83) {};
+  \node[side,draw] at (.70,.83) {};
+  \draw[flow] (.68,.40) arc[start angle=28,end angle=110,radius=.77];
+  \node[above right] at (-.20,.87) {$\omega_{\text{п}}$};
+\end{tikzpicture}
+\diagramcaption{2}{Полюсы ротора вращаются внутри неподвижной обмотки.}
+\end{illustratedcase}
+\footnotetext{\(N\) и \(S\) — полюсы ротора, \(\vecsym B\) — магнитная индукция
+в воздушном зазоре, кружки — сечения двух неподвижных сторон рамки статора,
+\(\omega_{\text{п}}\) — угловая скорость поля.}
+
+\begin{illustratedcase}
+\textbf{в) И поле, и рамка вращаются.}
+В асинхронном двигателе поле статора вращается относительно ротора.
+ЭДС в обмотке ротора обусловлена разностью угловых скоростей
+\(\omega_{\text{п}}-\omega_{\text{р}}\). Если поле и ротор вращаются
+в одном направлении с одинаковой скоростью, поток от этого поля
+относительно обмотки ротора постоянен и ЭДС вращения равна нулю.
+\casediagram
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[pole,draw,dashed] at (0,1.05) {$N$};
+  \node[pole,draw,dashed] at (0,-1.05) {$S$};
+  \draw[flow] (0,.79) -- (0,-.76);
+  \node[left] at (0,.56) {$\vecsym B$};
+  \draw[line,dashed] (-.47,-.41) -- (.47,.41);
+  \node[side,draw] at (-.47,-.41) {};
+  \node[side,draw] at (.47,.41) {};
+  \draw[flow] (.72,-.51) arc[start angle=-59,end angle=10,radius=.65];
+  \node[below right] at (.84,-.35) {$\omega_{\text{р}}$};
+  \draw[flow] (1.28,-.35) arc[start angle=-20,end angle=51,radius=1.10];
+  \node[right] at (1.20,.49) {$\omega_{\text{п}}$};
+\end{tikzpicture}
+\diagramcaption{3}{Поле статора и рамка ротора вращаются.}
+\end{illustratedcase}
+\footnotetext{\(N\) и \(S\) — условные полюсы вращающегося поля статора,
+\(\vecsym B\) — магнитная индукция, кружки — сечения активных сторон рамки
+ротора, штриховая линия — её положение в сечении, \(\omega_{\text{п}}\) и
+\(\omega_{\text{р}}\) — угловые скорости поля и рамки.}
+
+\medskip{\large\bfseries 2. Трансформаторная ЭДС\par}
+\begin{illustratedcase}
+В трансформаторе обе обмотки неподвижны. Переменный ток \(i_1(t)\)
+в первичной обмотке создаёт переменный магнитный поток \(\Phi(t)\).
+Он сцепляется с \(W_2\) витками вторичной обмотки и наводит в ней ЭДС
+\(e_2=-W_2\,\dif\Phi/\dif t\). Знак минус соответствует правилу Ленца.
+ЭДС возникает и при разомкнутой вторичной обмотке, когда ток в ней равен нулю.
+
+\casediagram
+\begin{tikzpicture}[x=.79cm,y=.85cm]
+  \draw[line] (0,0) rectangle (4.4,1.28);
+  \draw[line] (.28,.20) rectangle (4.12,1.08);
+  \draw[flow] (1.25,1.28) -- (3.15,1.28) node[midway,above] {$\Phi(t)$};
+  \draw[line] (-.98,1.02) -- (-.15,1.02)
+    \foreach \y in {.93,.74,.55,.36}
+      { .. controls (.47,\y+.12) and (.47,\y-.12) .. (-.15,\y-.1) }
+    -- (-.98,.26);
+  \draw[flow] (-.94,1.02) -- (-.54,1.02) node[midway,above] {$i_1(t)$};
+  \draw[line] (5.38,1.02) -- (4.55,1.02)
+    \foreach \y in {.93,.74,.55,.36}
+      { .. controls (3.93,\y+.12) and (3.93,\y-.12) .. (4.55,\y-.1) }
+    -- (5.38,.26);
+  \node[anchor=west] at (5.39,.64) {$e_2$};
+  \node[below] at (.09,0) {\small 1};
+  \node[below] at (4.31,0) {\small 2};
+\end{tikzpicture}
+\diagramcaption{4}{Наведение ЭДС во вторичной обмотке.}
+\end{illustratedcase}
+\footnotetext{1 — первичная обмотка, 2 — вторичная обмотка,
+\(i_1(t)\) — ток первичной обмотки, \(\Phi(t)\) — магнитный поток
+в сердечнике, \(e_2\) — ЭДС вторичной обмотки.}
+
+{\small\textit{Источник.} Конспект «Тема 2», с. 7–9, рис. 10.\par}
+\end{document}
