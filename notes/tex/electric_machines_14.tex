@@ -1,0 +1,200 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\usepackage{babel}
+\babelprovide[main,import]{russian}
+\usepackage{amsmath,tikz}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Характеристики генератора независимого возбуждения},pdflang={ru}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\raggedright
+\tikzset{line/.style={line width=.75pt},flow/.style={line,->,>=stealth}}
+\newcommand{\diagramcaption}[2]{%
+  \par\smallskip{\small\textbf{Рис. #1.} #2\footnotemark\par}%
+}
+\begin{document}
+{\LARGE\bfseries § 14. Характеристики генератора\\
+с независимым возбуждением\par}
+\vspace{2pt}
+Обмотка возбуждения питается от отдельного источника постоянного
+тока. Поэтому ток возбуждения \(I_1\) можно задавать независимо
+от тока якоря \(I_2\). Здесь ток якоря равен току нагрузки.
+В опытах поддерживают \(n_2=n_{\text{ном}}\).
+Основное уравнение генератора:
+\[
+  U_2=E_2-I_2R_2,\qquad E_2=c_e\Phi_\delta n_2.
+\]
+\(U_2\) — напряжение на зажимах, \(E_2\) — ЭДС якоря,
+\(R_2\) — сопротивление цепи якоря в принятой модели,
+\(\Phi_\delta\) — основной поток полюса.
+
+\par\smallskip\begingroup\centering
+\begin{tikzpicture}[x=1.03cm,y=.87cm,
+    meter/.style={line,draw,circle,minimum size=6.9mm,inner sep=0pt},
+    component/.style={line,draw,minimum width=9mm,minimum height=3.8mm,inner sep=0pt}]
+  \draw[line] (0,.44) -- (0,1.46) -- (3.91,1.46)
+    -- (3.91,-.36) -- (0,-.36) -- (0,.18);
+  \draw[line] (-.22,.44) -- (.22,.44) (-.13,.18) -- (.13,.18);
+  \node[left] at (-.27,.47) {\small \(+\)};
+  \node[left] at (-.27,.15) {\small \(-\)};
+  \node[component,fill=white] (r) at (1.02,1.46) {\small \(R_{\text{р}}\)};
+  \draw[flow] (1.30,1.18) -- (.77,1.74);
+  \node[meter,fill=white] at (2.50,1.46) {\small \(\mathrm{A}_1\)};
+  \node[component,fill=white] at (3.91,.54) {\small ОВ};
+  \node[below] at (1.96,-.45) {\small а) цепь возбуждения};
+
+  \begin{scope}[xshift=5.78cm]
+    \draw[line] (0,-.36) rectangle (4.34,1.46);
+    \node[meter,fill=white] at (0,.54) {\small Г};
+    \node[meter,fill=white] at (1.15,1.46) {\small \(\mathrm{A}_2\)};
+    \draw[line] (2.37,1.46) -- (2.37,-.36);
+    \node[meter,fill=white] at (2.37,.54) {\small \(\mathrm{V}\)};
+    \node[component,fill=white,minimum width=5mm,minimum height=8mm]
+      at (4.34,.54) {\small \(R_{\text{н}}\)};
+    \foreach \y in {-.36,1.46}{\fill (2.37,\y) circle (.85pt);}
+    \node[below] at (2.17,-.45) {\small б) цепь якоря и нагрузки};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{1}{Схема снятия характеристик генератора.}
+\endgroup
+\footnotetext{ОВ — обмотка возбуждения, \(R_{\text{р}}\) — реостат
+в цепи возбуждения, \(\mathrm{A}_1\) измеряет \(I_1\),
+\(\mathrm{A}_2\) — \(I_2\), \(\mathrm{V}\) — \(U_2\).
+Г — генератор, \(R_{\text{н}}\) — регулируемая нагрузка.}
+
+\medskip{\large\bfseries Какую зависимость снимают\par}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+  \textbf{Характеристика} & \textbf{Зависимость}
+    & \textbf{Условие при \(n_2=\mathrm{const}\)}\\
+  Холостого хода & \(E_2=U_2=f(I_1)\) & \(I_2=0\)\\
+  Короткого замыкания & \(I_2=f(I_1)\) & \(U_2=0\)\\
+  Внешняя & \(U_2=f(I_2)\) & \(I_1=\mathrm{const}\)\\
+  Регулировочная & \(I_1=f(I_2)\) & \(U_2=U_{2\text{ном}}\)\\
+  Нагрузочная & \(U_2=f(I_1)\) & \(I_2=\mathrm{const}\)\\
+\end{tabular}\par}
+
+\medskip{\large\bfseries 1. Холостой ход и короткое замыкание\par}
+\textbf{Холостой ход.} При разомкнутой цепи нагрузки изменяют
+\(I_1\) и измеряют \(U_2=E_2\). При \(I_1=0\) возможна остаточная
+ЭДС \(E_{\text{ост}}\). По мере насыщения стали рост ЭДС
+замедляется. При увеличении и уменьшении \(I_1\) кривые немного
+различаются из-за гистерезиса.
+
+\textbf{Короткое замыкание.} При замкнутых выходных зажимах
+\(U_2=0\). Снимают зависимость \(I_2\) от малого \(I_1\).
+В этом режиме \(E_2=I_2R_2\). Из-за малого \(R_2\) для заданного
+тока якоря достаточно малой ЭДС, поэтому магнитопровод слабо
+насыщен и график почти прямолинейный.
+
+\par\smallskip\begingroup\centering
+\begin{tikzpicture}[x=1cm,y=.58cm]
+  \draw[flow] (0,0) -- (4.10,0) node[right] {\(I_1\)};
+  \draw[flow] (0,0) -- (0,1.77) node[above] {\(E_2\)};
+  \draw[line] (0,.17) .. controls (.78,.50) and (1.27,1.18) .. (2.31,1.40)
+    .. controls (2.80,1.50) and (3.35,1.54) .. (3.84,1.56);
+  \node[left] at (0,.17) {\small \(E_{\text{ост}}\)};
+  \node[below] at (2.02,-.20) {\small а) холостой ход};
+  \begin{scope}[xshift=6.17cm]
+    \draw[flow] (0,0) -- (4.10,0) node[right] {\(I_1\)};
+    \draw[flow] (0,0) -- (0,1.77) node[above] {\(I_2\)};
+    \draw[line] (0,.14) -- (3.53,1.51);
+    \node[below] at (2.02,-.20) {\small б) короткое замыкание};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{2}{Характеристики холостого хода и короткого замыкания.}
+\endgroup
+\footnotetext{\(I_1\) — ток возбуждения, \(E_2\) — ЭДС якоря,
+\(E_{\text{ост}}\) — остаточная ЭДС, \(I_2\) — ток якоря.
+Ненулевой ток КЗ при \(I_1=0\) вызван остаточным потоком.}
+
+\newpage
+\subsection*{2. Внешняя и регулировочная характеристики}
+\textbf{Внешняя.} Меняют нагрузку и измеряют \(U_2\) при
+фиксированном \(I_1\). Напряжение падает за счёт \(I_2R_2\) и
+уменьшения \(E_2\) при размагничивающем действии реакции якоря.
+Если \(E_{20}\) — напряжение холостого хода при том же \(I_1\),
+полное снижение до номинальной нагрузки равно
+\(\Delta U_2=E_{20}-U_{2\text{ном}}\).
+
+\textbf{Регулировочная.} На каждой ступени нагрузки подстраивают
+\(I_1\), чтобы сохранять \(U_2=U_{2\text{ном}}\). При увеличении
+\(I_2\) ток возбуждения обычно повышают. Более сильное поле
+поднимает ЭДС и компенсирует падение напряжения и реакцию якоря.
+
+\par\smallskip\begingroup\centering
+\begin{tikzpicture}[x=1.03cm,y=.73cm]
+  \draw[flow] (0,0) -- (4.0,0) node[right] {\(I_2\)};
+  \draw[flow] (0,0) -- (0,2.0) node[above] {\(U_2\)};
+  \draw[line] (0,1.63) .. controls (1.18,1.57) and (2.59,1.31) .. (3.59,1.02);
+  \node[left] at (0,1.63) {\small \(E_{20}\)};
+  \node[below] at (2.0,-.23) {\small а) внешняя};
+  \begin{scope}[xshift=5.91cm]
+    \draw[flow] (0,0) -- (4.0,0) node[right] {\(I_2\)};
+    \draw[flow] (0,0) -- (0,2.0) node[above] {\(I_1\)};
+    \draw[line] (0,.61) .. controls (1.06,.74) and (2.44,1.12) .. (3.59,1.63);
+    \node[below] at (2.0,-.23) {\small б) регулировочная};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{3}{Напряжение без регулирования и возбуждение при регулировании.}
+\endgroup
+\footnotetext{\(I_2\) — ток якоря, \(I_1\) — ток возбуждения,
+\(U_2\) — напряжение на зажимах, \(E_{20}\) — напряжение холостого
+хода при неизменном возбуждении.}
+
+\subsection*{3. Нагрузочная характеристика и характеристический треугольник}
+Изменяют \(I_1\) и измеряют \(U_2\). Сопротивление нагрузки
+подстраивают, чтобы ток якоря оставался постоянным. При \(I_2>0\)
+кривая лежит ниже характеристики холостого хода. Причины те же:
+падение напряжения в цепи якоря и реакция якоря.
+
+Для номинальной нагрузки берут точку \(a\) на нагрузочной кривой.
+Выше по вертикали откладывают \(ac=I_{2\text{ном}}R_2\).
+Из точки \(c\) проводят горизонталь до пересечения с кривой
+холостого хода в точке \(d\). Отрезок \(cd\) показывает,
+какой добавочный ток возбуждения компенсирует размагничивающее
+действие реакции якоря. \(ab\) — полное снижение напряжения
+от холостого хода до номинальной нагрузки при том же \(I_1\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.57cm,y=1.07cm]
+  \draw[flow] (0,0) -- (5.55,0) node[right] {\(I_1\)};
+  \draw[flow] (0,0) -- (0,2.67) node[above] {\(U_2,\ E_2\)};
+  \draw[line] (0,.20) .. controls (.59,.57) and (1.10,1.34) .. (1.95,1.66)
+    .. controls (2.38,1.84) and (2.95,1.96) .. (3.30,1.98)
+    .. controls (3.84,2.04) and (4.48,2.07) .. (5.12,2.09);
+  \draw[line] (.79,0) .. controls (1.54,.34) and (2.51,1.11) .. (3.30,1.38)
+    .. controls (3.80,1.54) and (4.53,1.60) .. (5.12,1.61);
+  \node[right] at (5.12,2.09) {\small \(I_2=0\)};
+  \node[right] at (5.12,1.61) {\small \(I_2=I_{2\text{ном}}\)};
+  \draw[line,dashed] (0,1.98) -- (3.30,1.98)
+    (0,1.38) -- (3.30,1.38) (3.30,0) -- (3.30,1.38);
+  \draw[line] (3.30,1.38) -- (3.30,1.98)
+    (3.30,1.66) -- (1.95,1.66);
+  \draw[line] (3.30,1.54) -- (3.17,1.54) -- (3.17,1.66);
+  \foreach \x/\y in {3.30/1.38,3.30/1.98,3.30/1.66,1.95/1.66}
+    \fill (\x,\y) circle (.95pt);
+  \node[below right] at (3.30,1.38) {\small \(a\)};
+  \node[above left] at (3.30,1.98) {\small \(b\)};
+  \node[right] at (3.31,1.68) {\small \(c\)};
+  \node[above left] at (1.95,1.66) {\small \(d\)};
+  \node[below] at (3.30,0) {\small \(I_{1\text{ном}}\)};
+  \node[left] at (0,1.98) {\small \(E_{20}\)};
+  \node[left] at (0,1.38) {\small \(U_{2\text{ном}}\)};
+\end{tikzpicture}
+\diagramcaption{4}{Характеристика холостого хода, нагрузочная кривая и треугольник \(acd\).}
+\end{center}
+\footnotetext{\(I_{1\text{ном}}\), \(I_{2\text{ном}}\), \(U_{2\text{ном}}\) —
+токи возбуждения, якоря и напряжение при принятом номинальном режиме.
+\(ac\) — омическое падение напряжения в цепи якоря, \(cd\) —
+добавочный ток возбуждения для компенсации реакции якоря,
+\(ab=E_{20}-U_{2\text{ном}}\) — полное снижение напряжения.}
+
+{\small\textit{Источники.} Конспект «Тема 5», §~2, с. 2–6,
+рис.~17–22. В.\,А.~Кобозев, «Электрические машины», ч.~1, §~5.1.\par}
+\end{document}
