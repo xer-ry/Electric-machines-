@@ -1,0 +1,73 @@
+% !TeX program = xelatex
+% Собирать из notes/tex: два запуска xelatex electric_machines_full.tex
+% Готовый PDF сохранить в notes/pdf. Новый параграф подключить ниже через \notechapter.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\usepackage{babel}
+\babelprovide[main,import]{russian}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{decorations.markings}
+\usepackage{docmute}
+\usepackage[hyperfootnotes=false]{hyperref}
+\hypersetup{hidelinks,pdftitle={Электрические машины. Конспект},pdflang={ru}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\raggedright
+\newcommand{\vecsym}[1]{\boldsymbol{#1}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\diagramcaption}[2]{%
+  \par\smallskip{\small\textbf{Рис. #1.} #2\footnotemark\par}%
+}
+\tikzset{
+  line/.style={line width=.75pt},
+  flow/.style={line,->,>=stealth},
+  pole/.style={line,minimum width=1.05cm,minimum height=.40cm,inner sep=0pt},
+  side/.style={line,circle,fill=white,minimum size=3.5pt,inner sep=0pt},
+  loopbranch/.style={line,postaction={decorate},
+    decoration={markings,mark=at position .36 with {\arrow{stealth}}}},
+  flux/.style={line,dashed,postaction={decorate},
+    decoration={markings,mark=at position .48 with {\arrow{stealth}}}}
+}
+\newenvironment{illustratedcase}
+  {\par\smallskip\noindent\begin{minipage}[c]{.61\linewidth}\raggedright}
+  {\end{minipage}\par}
+\newcommand{\casediagram}{\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\centering}
+
+% docmute включает тело каждого исходника без его преамбулы.
+% Номера страниц сквозные, а сноски нумеруются отдельно в каждом параграфе.
+\newcommand{\notechapter}[2]{%
+  \clearpage
+  \setcounter{footnote}{0}%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  \input{#2}%
+}
+
+\begin{document}
+{\LARGE\bfseries Электрические машины\par}
+{\large Конспект лекций\par}
+\renewcommand{\contentsname}{Оглавление}
+\tableofcontents
+
+\notechapter{§ 1–2. Законы электромеханики}{electric_machines_01_02}
+
+% Сохраняем более компактную вёрстку одностраничного § 3.
+\newgeometry{margin=21mm,top=16mm,bottom=16mm}
+\setlength{\parskip}{3pt}
+\notechapter{§ 3. Способы индуцирования ЭДС}{electric_machines_03}
+\restoregeometry
+\setlength{\parskip}{4pt}
+
+\notechapter{§ 4. Материалы электрических машин}{electric_machines_04}
+\notechapter{§ 5. Свойства ферромагнетиков в электрических машинах}{electric_machines_05}
+\notechapter{§ 6. Устройство машины постоянного тока. Принцип обратимости}{electric_machines_06}
+\notechapter{§ 7. Обмотки якоря машин постоянного тока}{electric_machines_07}
+\notechapter{§ 8. Генератор постоянного тока}{electric_machines_08}
+\notechapter{§ 9. Двигатель постоянного тока}{electric_machines_09}
+\notechapter{§ 10. ЭДС якоря и машинная постоянная}{electric_machines_10}
+
+\end{document}
